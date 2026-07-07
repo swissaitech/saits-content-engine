@@ -1,0 +1,56 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    container_name: saits-content-engine
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/saits_content
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY}
+      - HEYGEN_API_KEY=${HEYGEN_API_KEY}
+      - HIGGSFIELD_MCP_URL=${HIGGSFIELD_MCP_URL}
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID}
+      - POSTIZ_API_URL=http://host.docker.internal:3001
+      - POSTIZ_API_KEY=${POSTIZ_API_KEY}
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - saits-network
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: saits-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: saits_content
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - saits-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: saits-redis
+    restart: unless-stopped
+    volumes:
+      - redis_data:/data
+    networks:
+      - saits-network
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  saits-network:
+    driver: bridge

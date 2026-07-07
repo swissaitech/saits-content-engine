@@ -1,6 +1,6 @@
 import { Worker, Job } from "bullmq";
 import { eq } from "drizzle-orm";
-import { generateContent } from "@/src/services/content-orchestrator";
+import { orchestrateContent } from "@/src/services/content-orchestrator";
 import { db } from "@/src/db";
 import { contents } from "@/src/db/schema";
 
@@ -20,7 +20,14 @@ const connection = {
 const worker = new Worker<ContentJobData>(
   "content-generation",
   async (job: Job<ContentJobData>) => {
-    const result = await generateContent(job.data);
+    const result = await orchestrateContent({
+      brandId: job.data.brandId,
+      type: job.data.type,
+      platform: job.data.platform,
+      topic: job.data.topic,
+      designKitId: job.data.designKitId,
+      scheduledAt: job.data.scheduledAt ? new Date(job.data.scheduledAt) : undefined,
+    });
     return { contentId: result.id };
   },
   {
