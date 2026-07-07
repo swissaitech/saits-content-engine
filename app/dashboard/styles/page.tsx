@@ -1,31 +1,68 @@
-import { Plus, Link as LinkIcon } from 'lucide-react';
+import { Link as LinkIcon, Plus } from "lucide-react";
+import { Card } from "../components/Card";
+import { Button } from "../components/Button";
+import { Input } from "../components/Input";
 
 export default function StylesPage() {
   return (
     <div>
-      <div className="mb-8 flex items-center justify-between">
+      <div className="mb-[var(--space-6)] flex items-start justify-between">
         <div>
-          <h1 className="text-2xl font-semibold text-gray-900">Style DNA</h1>
-          <p className="text-gray-600 mt-1">Design kits from inspiration</p>
+          <span
+            className="text-[var(--fs-label)] uppercase tracking-[var(--track-label)] text-[var(--ink-faint)] inline-flex items-center gap-[var(--space-2)]"
+            style={{ fontFamily: "var(--font-mono)" }}
+          >
+            <span className="w-[6px] h-[6px] rounded-full bg-[var(--rust)]" />
+            STIL-DNA
+          </span>
+          <h1
+            className="text-[var(--fs-display)] font-bold tracking-[var(--track-tight)] text-[var(--ink)] mt-[6px] leading-[1.05]"
+            style={{ fontFamily: "var(--font-display)" }}
+          >
+            Stil-DNA
+          </h1>
+          <p className="text-[var(--fs-body)] text-[var(--ink-mid)] mt-[var(--space-2)]">
+            Design-Kits aus Inspirationsquellen extrahieren und verwalten.
+          </p>
         </div>
-        <button className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-gray-900 rounded-lg hover:bg-gray-800">
-          <Plus className="w-4 h-4" />
-          New from URL
-        </button>
+        <Button variant="primary" icon={<Plus className="w-full h-full" strokeWidth={1.8} />}>
+          Neue Quelle
+        </Button>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <div className="bg-white rounded-xl shadow-sm p-6 border-2 border-dashed border-gray-200 flex flex-col items-center justify-center text-center min-h-[300px]">
-          <div className="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center mb-4">
-            <LinkIcon className="w-8 h-8 text-gray-400" />
+      <Card className="mb-[var(--space-4)]">
+        <h2
+          className="text-[var(--fs-h3)] font-semibold text-[var(--ink)] mb-[var(--space-4)]"
+          style={{ fontFamily: "var(--font-body)" }}
+        >
+          URL analysieren
+        </h2>
+        <div className="flex gap-[var(--space-3)] items-end">
+          <Input
+            label="QUELLE"
+            placeholder="https://instagram.com/p/... oder Video-URL"
+            className="flex-1"
+            mono
+          />
+          <Button variant="primary">Extrahieren</Button>
+        </div>
+      </Card>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[var(--space-4)]">
+        <div className="bg-[var(--surface)] border-2 border-dashed border-[var(--border)] rounded-[var(--radius)] p-[22px] flex flex-col items-center justify-center text-center min-h-[280px]">
+          <div className="w-[64px] h-[64px] rounded-full bg-[var(--surface-low)] flex items-center justify-center mb-[var(--space-4)]">
+            <LinkIcon className="w-[32px] h-[32px] text-[var(--ink-ghost)]" strokeWidth={1.2} />
           </div>
-          <h3 className="text-lg font-medium text-gray-900 mb-2">Add Inspiration</h3>
-          <p className="text-sm text-gray-500 mb-4">
-            Paste a video or post URL to analyze and extract style DNA
+          <h3
+            className="text-[var(--fs-h3)] font-medium text-[var(--ink)] mb-[var(--space-2)]"
+            style={{ fontFamily: "var(--font-body)" }}
+          >
+            Inspiration hinzufügen
+          </h3>
+          <p className="text-[var(--fs-sm)] text-[var(--ink-faint)] mb-[var(--space-4)] max-w-[260px]">
+            Video- oder Post-URL einfügen, um die Stil-DNA zu analysieren und zu extrahieren.
           </p>
-          <button className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200">
-            Get Started
-          </button>
+          <Button variant="secondary">Jetzt starten</Button>
         </div>
       </div>
     </div>

@@ -1,46 +1,77 @@
-import { Check, X, Video, Image, FileText } from 'lucide-react';
+import { Check } from "lucide-react";
+import { Card } from "../components/Card";
+import { Button } from "../components/Button";
+
+const filters = [
+  { label: "Alle", count: 0, active: true },
+  { label: "Ausstehend", count: 0, active: false },
+  { label: "Freigegeben", count: 0, active: false },
+  { label: "Abgelehnt", count: 0, active: false },
+];
 
 export default function ReviewPage() {
   return (
     <div>
-      <div className="mb-8">
-        <h1 className="text-2xl font-semibold text-gray-900">Review Queue</h1>
-        <p className="text-gray-600 mt-1">Approve or reject generated content</p>
+      <div className="mb-[var(--space-6)]">
+        <span
+          className="text-[var(--fs-label)] uppercase tracking-[var(--track-label)] text-[var(--ink-faint)] inline-flex items-center gap-[var(--space-2)]"
+          style={{ fontFamily: "var(--font-mono)" }}
+        >
+          <span className="w-[6px] h-[6px] rounded-full bg-[var(--rust)]" />
+          FREIGABE
+        </span>
+        <h1
+          className="text-[var(--fs-display)] font-bold tracking-[var(--track-tight)] text-[var(--ink)] mt-[6px] leading-[1.05]"
+          style={{ fontFamily: "var(--font-display)" }}
+        >
+          Freigabe-Warteschlange
+        </h1>
+        <p className="text-[var(--fs-body)] text-[var(--ink-mid)] mt-[var(--space-2)]">
+          Generierte Inhalte prüfen und freigeben oder ablehnen.
+        </p>
       </div>
 
-      <div className="bg-white rounded-xl shadow-sm">
-        <div className="p-6 border-b border-gray-200">
-          <div className="flex items-center justify-between">
-            <div className="flex gap-2">
-              <button className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-lg">
-                All (0)
+      <Card padding="sm">
+        <div className="flex items-center justify-between p-[var(--space-4)] border-b border-[var(--border-soft)]">
+          <div className="flex gap-[var(--space-2)]">
+            {filters.map((f) => (
+              <button
+                key={f.label}
+                className={`px-[var(--space-4)] py-[var(--space-2)] text-[var(--fs-sm)] font-medium rounded-[var(--radius-sm)] border-0 cursor-pointer transition-colors duration-100 ${
+                  f.active
+                    ? "bg-[var(--hover)] text-[var(--ink)]"
+                    : "bg-transparent text-[var(--ink-soft)] hover:bg-[var(--hover)]"
+                }`}
+                style={{ fontFamily: "var(--font-body)" }}
+              >
+                {f.label}{" "}
+                <span
+                  className="text-[var(--fs-label)] text-[var(--ink-faint)]"
+                  style={{ fontFamily: "var(--font-mono)" }}
+                >
+                  ({f.count})
+                </span>
               </button>
-              <button className="px-4 py-2 text-sm font-medium text-gray-500 hover:bg-gray-50 rounded-lg">
-                Pending (0)
-              </button>
-              <button className="px-4 py-2 text-sm font-medium text-gray-500 hover:bg-gray-50 rounded-lg">
-                Approved (0)
-              </button>
-              <button className="px-4 py-2 text-sm font-medium text-gray-500 hover:bg-gray-50 rounded-lg">
-                Rejected (0)
-              </button>
-            </div>
-            <button className="px-4 py-2 text-sm font-medium text-white bg-gray-900 rounded-lg hover:bg-gray-800">
-              Bulk Approve
-            </button>
+            ))}
           </div>
+          <Button variant="primary">Sammel-Freigabe</Button>
         </div>
 
-        <div className="p-12 text-center">
-          <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gray-100 flex items-center justify-center">
-            <Check className="w-8 h-8 text-gray-400" />
+        <div className="p-[var(--space-8)] text-center">
+          <div className="w-[64px] h-[64px] mx-auto mb-[var(--space-4)] rounded-full bg-[var(--surface-low)] flex items-center justify-center">
+            <Check className="w-[32px] h-[32px] text-[var(--ink-ghost)]" strokeWidth={1.2} />
           </div>
-          <h3 className="text-lg font-medium text-gray-900 mb-2">No content to review</h3>
-          <p className="text-gray-500 max-w-sm mx-auto">
-            Content will appear here once it's generated. Create new content or wait for scheduled generation.
+          <h3
+            className="text-[var(--fs-h3)] font-medium text-[var(--ink)] mb-[var(--space-2)]"
+            style={{ fontFamily: "var(--font-body)" }}
+          >
+            Keine Inhalte zur Prüfung
+          </h3>
+          <p className="text-[var(--fs-sm)] text-[var(--ink-faint)] max-w-[380px] mx-auto">
+            Inhalte erscheinen hier, sobald sie generiert wurden. Erstelle neue Inhalte oder warte auf die geplante Generierung.
           </p>
         </div>
-      </div>
+      </Card>
     </div>
   );
 }

@@ -1,26 +1,123 @@
+@import url("https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700,900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap");
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --app-bg: #F6F4ED;
+  --sidebar-bg: #ECEBE4;
+  --surface: #FFFFFF;
+  --surface-low: #F2F0E8;
+  --surface-mid: #ECEBE4;
+  --hover: #ECEAE0;
+  --border: #DAD8CD;
+  --border-soft: #E7E5DB;
+
+  --ink: #163320;
+  --ink-mid: #45554C;
+  --ink-soft: #5C6B62;
+  --ink-faint: rgba(22,51,32,0.46);
+  --ink-ghost: rgba(22,51,32,0.26);
+  --ink-rgb: 22,51,32;
+  --shadow-rgb: 22,51,32;
+
+  --rust: #0E3A27;
+  --rust-soft: #1C5238;
+  --accent-rgb: 14,58,39;
+  --rust-tint: rgba(14,58,39,0.09);
+
+  --amber: #8A5712;
+  --green: #1F7A4D;
+  --green-rgb: 31,122,77;
+  --error: #B1432F;
+
+  --amber-tint: #F2E7CF;
+  --green-tint: #E2EFE4;
+  --error-tint: rgba(177,67,47,0.08);
+
+  --font-display: 'Satoshi', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --fs-display: 36px;
+  --fs-h2: 23px;
+  --fs-h3: 18px;
+  --fs-body: 13.5px;
+  --fs-sm: 12.5px;
+  --fs-label: 11px;
+
+  --track-tight: -0.02em;
+  --track-label: 0.06em;
+
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+
+  --sidebar-w: 240px;
+  --topbar-h: 64px;
+  --bottombar-h: 36px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  --background: var(--app-bg);
+  --foreground: var(--ink);
+}
+
+[data-theme="dark"] {
+  --app-bg: #030710;
+  --sidebar-bg: #070D1A;
+  --surface: #0B1120;
+  --surface-low: #0E1626;
+  --surface-mid: #161F34;
+  --hover: #161F34;
+  --border: #25486C;
+  --border-soft: #1B3553;
+
+  --ink: #F2FAFF;
+  --ink-mid: rgba(188,223,250,0.86);
+  --ink-soft: rgba(188,223,250,0.64);
+  --ink-faint: rgba(188,223,250,0.50);
+  --ink-ghost: rgba(188,223,250,0.30);
+  --ink-rgb: 188,223,250;
+  --shadow-rgb: 0,0,0;
+
+  --rust: #9ED2FA;
+  --rust-soft: #7FC8FF;
+  --accent-rgb: 158,210,250;
+  --rust-tint: rgba(158,210,250,0.14);
+
+  --amber: #E6B566;
+  --green: #58C896;
+  --green-rgb: 88,200,150;
+  --error: #FF8A73;
+
+  --amber-tint: rgba(230,181,102,0.16);
+  --green-tint: rgba(88,200,150,0.16);
+  --error-tint: rgba(255,138,115,0.15);
+
+  --background: var(--app-bg);
+  --foreground: var(--ink);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--app-bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  margin: 0;
 }

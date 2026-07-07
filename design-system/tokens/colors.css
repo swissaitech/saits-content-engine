@@ -1,0 +1,83 @@
+/* ============================================================
+   LastOS · Color tokens
+   Two themes share ONE set of token names (legacy names re-mapped
+   onto the brand palette), so every screen works in both:
+     · Light  "Archio"    — forest / cream   (default)
+     · Dark   "LangGraph"  — sky / navy        ([data-theme="dark"])
+   The brand accent lives under --rust (Forest in light, Sky in dark).
+   Never invent new tokens — compose from these.
+   ============================================================ */
+
+/* ---------- LIGHT "Archio" (default) ---------- */
+:root {
+  /* surfaces */
+  --app-bg:       #F6F4ED;   /* page / canvas — warm paper */
+  --sidebar-bg:   #ECEBE4;   /* rails */
+  --surface:      #FFFFFF;   /* cards, raised */
+  --surface-low:  #F2F0E8;   /* insets, wells */
+  --surface-mid:  #ECEBE4;
+  --hover:        #ECEAE0;   /* hover wash + table heads */
+  --border:       #DAD8CD;   /* standard hairline */
+  --border-soft:  #E7E5DB;   /* softer hairline */
+
+  /* ink (text) — forest-tinted neutrals */
+  --ink:          #163320;             /* primary text */
+  --ink-mid:      #45554C;             /* secondary */
+  --ink-soft:     #5C6B62;             /* tertiary */
+  --ink-faint:    rgba(22,51,32,0.46); /* labels, meta */
+  --ink-ghost:    rgba(22,51,32,0.26); /* disabled / dots */
+  --ink-rgb:      22,51,32;   /* @kind color */
+  --shadow-rgb:   22,51,32;   /* @kind color */
+
+  /* brand accent = Forest */
+  --rust:         #0E3A27;
+  --rust-soft:    #1C5238;
+  --accent-rgb:   14,58,39;   /* @kind color */
+
+  /* status / categorical */
+  --amber:        #8A5712;
+  --green:        #1F7A4D;
+  --green-rgb:    31,122,77;   /* @kind color */
+  --error:        #B1432F;
+
+  /* tints (badges, accent fills) */
+  --rust-tint:    rgba(14,58,39,0.09);
+  --amber-tint:   #F2E7CF;
+  --green-tint:   #E2EFE4;
+  --error-tint:   rgba(177,67,47,0.08);
+}
+
+/* ---------- DARK "LangGraph" ---------- */
+[data-theme="dark"], .theme-dark {
+  --app-bg:       #030710;
+  --sidebar-bg:   #070D1A;
+  --surface:      #0B1120;
+  --surface-low:  #0E1626;
+  --surface-mid:  #161F34;
+  --hover:        #161F34;
+  --border:       #25486C;
+  --border-soft:  #1B3553;
+
+  --ink:          #F2FAFF;
+  --ink-mid:      rgba(188,223,250,0.86);
+  --ink-soft:     rgba(188,223,250,0.64);
+  --ink-faint:    rgba(188,223,250,0.50);
+  --ink-ghost:    rgba(188,223,250,0.30);
+  --ink-rgb:      188,223,250;   /* @kind color */
+  --shadow-rgb:   0,0,0;          /* @kind color */
+
+  /* brand accent = Sky */
+  --rust:         #9ED2FA;
+  --rust-soft:    #7FC8FF;
+  --accent-rgb:   158,210,250;   /* @kind color */
+
+  --amber:        #E6B566;
+  --green:        #58C896;
+  --green-rgb:    88,200,150;   /* @kind color */
+  --error:        #FF8A73;
+
+  --rust-tint:    rgba(158,210,250,0.14);
+  --amber-tint:   rgba(230,181,102,0.16);
+  --green-tint:   rgba(88,200,150,0.16);
+  --error-tint:   rgba(255,138,115,0.15);
+}

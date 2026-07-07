@@ -1,31 +1,77 @@
-import { TrendingUp, RefreshCw } from 'lucide-react';
+import { RefreshCw } from "lucide-react";
+import { Card } from "../components/Card";
+import { Button } from "../components/Button";
+import { DataTable } from "../components/DataTable";
+import { Pill } from "../components/Pill";
+
+interface TrendRow {
+  id: string;
+  thema: string;
+  quelle: string;
+  status: string;
+  datum: string;
+  [key: string]: unknown;
+}
+
+const columns = [
+  { key: "id", header: "ID", mono: true },
+  { key: "thema", header: "THEMA" },
+  { key: "quelle", header: "QUELLE", mono: true },
+  {
+    key: "status",
+    header: "STATUS",
+    render: (row: TrendRow) => {
+      const variant =
+        row.status === "Aktiv"
+          ? "approved"
+          : row.status === "Neu"
+            ? "pending"
+            : "draft";
+      return <Pill variant={variant}>{row.status}</Pill>;
+    },
+  },
+  { key: "datum", header: "DATUM", mono: true },
+];
+
+const emptyRows: TrendRow[] = [];
 
 export default function TrendsPage() {
   return (
     <div>
-      <div className="mb-8 flex items-center justify-between">
+      <div className="mb-[var(--space-6)] flex items-start justify-between">
         <div>
-          <h1 className="text-2xl font-semibold text-gray-900">Trend Radar</h1>
-          <p className="text-gray-600 mt-1">Discover trending topics</p>
+          <span
+            className="text-[var(--fs-label)] uppercase tracking-[var(--track-label)] text-[var(--ink-faint)] inline-flex items-center gap-[var(--space-2)]"
+            style={{ fontFamily: "var(--font-mono)" }}
+          >
+            <span className="w-[6px] h-[6px] rounded-full bg-[var(--rust)]" />
+            TRENDS
+          </span>
+          <h1
+            className="text-[var(--fs-display)] font-bold tracking-[var(--track-tight)] text-[var(--ink)] mt-[6px] leading-[1.05]"
+            style={{ fontFamily: "var(--font-display)" }}
+          >
+            Trend-Radar
+          </h1>
+          <p className="text-[var(--fs-body)] text-[var(--ink-mid)] mt-[var(--space-2)]">
+            Trendthemen aus KI-Nachrichtenquellen und sozialen Plattformen.
+          </p>
         </div>
-        <button className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-200 rounded-lg hover:bg-gray-50">
-          <RefreshCw className="w-4 h-4" />
-          Refresh
-        </button>
+        <Button
+          variant="secondary"
+          icon={<RefreshCw className="w-full h-full" strokeWidth={1.8} />}
+        >
+          Aktualisieren
+        </Button>
       </div>
 
-      <div className="bg-white rounded-xl shadow-sm p-12 text-center">
-        <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gray-100 flex items-center justify-center">
-          <TrendingUp className="w-8 h-8 text-gray-400" />
-        </div>
-        <h3 className="text-lg font-medium text-gray-900 mb-2">No trends yet</h3>
-        <p className="text-gray-500 max-w-sm mx-auto mb-6">
-          Trends will be automatically scraped from AI news sources and social platforms.
-        </p>
-        <button className="px-4 py-2 text-sm font-medium text-white bg-gray-900 rounded-lg hover:bg-gray-800">
-          Configure Sources
-        </button>
-      </div>
+      <Card padding="sm">
+        <DataTable
+          columns={columns}
+          rows={emptyRows}
+          emptyMessage="Keine Trends vorhanden. Konfiguriere Quellen, um Trends zu erfassen."
+        />
+      </Card>
     </div>
   );
 }

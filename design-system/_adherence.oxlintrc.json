@@ -1,0 +1,282 @@
+{
+  "plugins": [
+    "react",
+    "import"
+  ],
+  "rules": {
+    "react/forbid-elements": [
+      "warn",
+      {
+        "forbid": []
+      }
+    ],
+    "no-restricted-imports": [
+      "warn",
+      {
+        "patterns": [
+          {
+            "group": [
+              "assets/**",
+              "components/core/**",
+              "components/data/**",
+              "components/feedback/**",
+              "components/forms/**",
+              "ui_kits/skeleton_workspace/**",
+              "uploads/**"
+            ],
+            "message": "Import design-system components from 'index.js', not component internals."
+          }
+        ]
+      }
+    ],
+    "no-restricted-syntax": [
+      "warn",
+      {
+        "selector": "Literal[value=/#[0-9a-fA-F]{3,8}\\b/]",
+        "message": "Raw hex color — use a design-system color token via var()."
+      },
+      {
+        "selector": "Literal[value=/\\b\\d+px\\b/]",
+        "message": "Raw px value — use a design-system spacing token via var()."
+      },
+      {
+        "selector": "Literal[value=/font-family\\s*:\\s*(?!['\\\"]?(?:Plus Jakarta Sans|IBM Plex Mono))/i]",
+        "message": "Font not provided by the design system. Available: Plus Jakarta Sans, IBM Plex Mono."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Avatar'] > JSXAttribute > JSXIdentifier[name!=/^(?:name|initials|size|key|ref|className|style|children)$/]",
+        "message": "<Avatar> doesn't accept that prop. Declared props: name, initials, size."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute > JSXIdentifier[name!=/^(?:kind|icon|iconRight|children|key|ref|className|style|children)$/]",
+        "message": "<Button> doesn't accept that prop. Declared props: kind, icon, iconRight, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='kind'] > Literal[value!=/^(?:primary|secondary|ghost)$/]",
+        "message": "<Button> kind must be one of 'primary' | 'secondary' | 'ghost'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ChipSelect'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|on|onClick|icon|key|ref|className|style|children)$/]",
+        "message": "<ChipSelect> doesn't accept that prop. Declared props: label, on, onClick, icon."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='DataTableColumn'] > JSXAttribute > JSXIdentifier[name!=/^(?:key|label|align|mono|grow|width|key|ref|className|style|children)$/]",
+        "message": "<DataTableColumn> doesn't accept that prop. Declared props: key, label, align, mono, grow, width."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='DataTableColumn'] > JSXAttribute[name.name='align'] > Literal[value!=/^(?:left|center|right)$/]",
+        "message": "<DataTableColumn> align must be one of 'left' | 'center' | 'right'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Drawer'] > JSXAttribute > JSXIdentifier[name!=/^(?:open|onClose|children|width|key|ref|className|style|children)$/]",
+        "message": "<Drawer> doesn't accept that prop. Declared props: open, onClose, children, width."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='FileChip'] > JSXAttribute > JSXIdentifier[name!=/^(?:name|kind|size|onClick|key|ref|className|style|children)$/]",
+        "message": "<FileChip> doesn't accept that prop. Declared props: name, kind, size, onClick."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Icon'] > JSXAttribute > JSXIdentifier[name!=/^(?:name|size|style|className|key|ref|className|style|children)$/]",
+        "message": "<Icon> doesn't accept that prop. Declared props: name, size, style, className."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Input'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|textarea|key|ref|className|style|children)$/]",
+        "message": "<Input> doesn't accept that prop. Declared props: label, textarea."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='MatchBar'] > JSXAttribute > JSXIdentifier[name!=/^(?:value|w|key|ref|className|style|children)$/]",
+        "message": "<MatchBar> doesn't accept that prop. Declared props: value, w."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='MetricCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|value|delta|deltaTone|icon|key|ref|className|style|children)$/]",
+        "message": "<MetricCard> doesn't accept that prop. Declared props: label, value, delta, deltaTone, icon."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='MetricCard'] > JSXAttribute[name.name='deltaTone'] > Literal[value!=/^(?:up|down)$/]",
+        "message": "<MetricCard> deltaTone must be one of 'up' | 'down'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Pill'] > JSXAttribute > JSXIdentifier[name!=/^(?:tone|mono|children|key|ref|className|style|children)$/]",
+        "message": "<Pill> doesn't accept that prop. Declared props: tone, mono, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Pill'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:plain|rust|green|amber)$/]",
+        "message": "<Pill> tone must be one of 'plain' | 'rust' | 'green' | 'amber'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Toggle'] > JSXAttribute > JSXIdentifier[name!=/^(?:on|onChange|onClick|disabled|key|ref|className|style|children)$/]",
+        "message": "<Toggle> doesn't accept that prop. Declared props: on, onChange, onClick, disabled."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/index.js"
+      ],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ],
+  "x-omelette": {
+    "components": {
+      "Avatar": {
+        "replaces": []
+      },
+      "Button": {
+        "replaces": []
+      },
+      "ChipSelect": {
+        "replaces": []
+      },
+      "DataTableColumn": {
+        "replaces": []
+      },
+      "Drawer": {
+        "replaces": []
+      },
+      "FileChip": {
+        "replaces": []
+      },
+      "Icon": {
+        "replaces": []
+      },
+      "Input": {
+        "replaces": []
+      },
+      "MatchBar": {
+        "replaces": []
+      },
+      "MetricCard": {
+        "replaces": []
+      },
+      "Pill": {
+        "replaces": []
+      },
+      "Toggle": {
+        "replaces": []
+      }
+    },
+    "tokens": [
+      "--accent-rgb",
+      "--amber",
+      "--amber-tint",
+      "--app-bg",
+      "--border",
+      "--border-soft",
+      "--bottombar-h",
+      "--error",
+      "--error-tint",
+      "--font-body",
+      "--font-display",
+      "--font-mono",
+      "--fs-body",
+      "--fs-display",
+      "--fs-h2",
+      "--fs-h3",
+      "--fs-label",
+      "--fs-sm",
+      "--fw-bold",
+      "--fw-medium",
+      "--fw-regular",
+      "--fw-semibold",
+      "--green",
+      "--green-rgb",
+      "--green-tint",
+      "--hover",
+      "--ink",
+      "--ink-faint",
+      "--ink-ghost",
+      "--ink-mid",
+      "--ink-rgb",
+      "--ink-soft",
+      "--radius",
+      "--radius-lg",
+      "--radius-sm",
+      "--rust",
+      "--rust-soft",
+      "--rust-tint",
+      "--shadow-rgb",
+      "--sidebar-bg",
+      "--sidebar-w",
+      "--space-1",
+      "--space-2",
+      "--space-3",
+      "--space-4",
+      "--space-5",
+      "--space-6",
+      "--space-8",
+      "--surface",
+      "--surface-low",
+      "--surface-mid",
+      "--symbol",
+      "--topbar-h",
+      "--track-label",
+      "--track-tight",
+      "--wordmark"
+    ],
+    "tokenKinds": {
+      "--app-bg": "color",
+      "--sidebar-bg": "color",
+      "--surface": "color",
+      "--surface-low": "color",
+      "--surface-mid": "color",
+      "--hover": "color",
+      "--border": "color",
+      "--border-soft": "color",
+      "--ink": "color",
+      "--ink-mid": "color",
+      "--ink-soft": "color",
+      "--ink-faint": "color",
+      "--ink-ghost": "color",
+      "--ink-rgb": "color",
+      "--shadow-rgb": "color",
+      "--rust": "color",
+      "--rust-soft": "color",
+      "--accent-rgb": "color",
+      "--amber": "color",
+      "--green": "color",
+      "--green-rgb": "color",
+      "--error": "color",
+      "--rust-tint": "color",
+      "--amber-tint": "color",
+      "--green-tint": "color",
+      "--error-tint": "color",
+      "--font-display": "font",
+      "--font-body": "font",
+      "--font-mono": "font",
+      "--fs-display": "spacing",
+      "--fs-h2": "spacing",
+      "--fs-h3": "spacing",
+      "--fs-body": "spacing",
+      "--fs-sm": "spacing",
+      "--fs-label": "spacing",
+      "--fw-regular": "font",
+      "--fw-medium": "font",
+      "--fw-semibold": "font",
+      "--fw-bold": "font",
+      "--track-tight": "spacing",
+      "--track-label": "spacing",
+      "--radius-sm": "radius",
+      "--radius": "radius",
+      "--radius-lg": "radius",
+      "--sidebar-w": "spacing",
+      "--topbar-h": "spacing",
+      "--bottombar-h": "spacing",
+      "--space-1": "spacing",
+      "--space-2": "spacing",
+      "--space-3": "spacing",
+      "--space-4": "spacing",
+      "--space-5": "spacing",
+      "--space-6": "spacing",
+      "--space-8": "spacing",
+      "--wordmark": "other",
+      "--symbol": "other"
+    },
+    "fontFamilies": [
+      "IBM Plex Mono",
+      "Plus Jakarta Sans"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+<!-- @dsCard group="Spacing" viewport="700x140" name="Radius" subtitle="8 sm · 12 card · 16 lg · 999 pill" -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  html,body{margin:0;background:var(--app-bg);}
+  body{padding:18px 20px;font-family:var(--font-body);color:var(--ink);}
+  .sw-row{display:flex;gap:10px;flex-wrap:wrap;}
+  .sw{display:flex;flex-direction:column;gap:7px;}
+  .chip{width:96px;height:52px;border-radius:10px;border:1px solid var(--border-soft);}
+  .nm{font-family:var(--font-mono);font-size:10px;color:var(--ink);letter-spacing:.02em;}
+  .hx{font-family:var(--font-mono);font-size:9.5px;color:var(--ink-faint);}
+  .rbox{height:60px;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:11px;color:var(--ink-mid);}
+</style></head><body>
+<div style="display:flex;gap:14px;align-items:center">
+<div class="rbox" style="width:90px;border-radius:var(--radius-sm)">8</div>
+<div class="rbox" style="width:90px;border-radius:var(--radius)">12</div>
+<div class="rbox" style="width:90px;border-radius:var(--radius-lg)">16</div>
+<div class="rbox" style="width:120px;border-radius:999px">999 pill</div>
+</div>
+<div class="hx" style="margin-top:12px">--radius-sm buttons/inputs/chips · --radius cards · --radius-lg modals</div></body></html>

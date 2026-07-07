@@ -1,0 +1,10 @@
+/* ============================================================
+   LastOS Skeleton Design System — global entry point.
+   Consumers link THIS file only. Order matters: fonts → tokens →
+   base component styles.
+   ============================================================ */
+@import url("tokens/fonts.css");
+@import url("tokens/colors.css");
+@import url("tokens/typography.css");
+@import url("tokens/spacing.css");
+@import url("base/shell.css");

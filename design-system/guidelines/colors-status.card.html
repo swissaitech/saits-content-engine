@@ -1,0 +1,21 @@
+<!-- @dsCard group="Colors" viewport="700x140" name="Status & categorical" subtitle="Green / amber / error + tints" -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  html,body{margin:0;background:var(--app-bg);}
+  body{padding:18px 20px;font-family:var(--font-body);color:var(--ink);}
+  .sw-row{display:flex;gap:10px;flex-wrap:wrap;}
+  .sw{display:flex;flex-direction:column;gap:7px;}
+  .chip{width:96px;height:52px;border-radius:10px;border:1px solid var(--border-soft);}
+  .nm{font-family:var(--font-mono);font-size:10px;color:var(--ink);letter-spacing:.02em;}
+  .hx{font-family:var(--font-mono);font-size:9.5px;color:var(--ink-faint);}
+  
+</style></head><body><div class="sw-row">
+<div class="sw"><div class="chip" style="background:var(--green)"></div><div class="nm">--green</div><div class="hx">#1F7A4D</div></div>
+<div class="sw"><div class="chip" style="background:var(--green-tint)"></div><div class="nm">--green-tint</div><div class="hx">#E2EFE4</div></div>
+<div class="sw"><div class="chip" style="background:var(--amber)"></div><div class="nm">--amber</div><div class="hx">#8A5712</div></div>
+<div class="sw"><div class="chip" style="background:var(--amber-tint)"></div><div class="nm">--amber-tint</div><div class="hx">#F2E7CF</div></div>
+<div class="sw"><div class="chip" style="background:var(--error)"></div><div class="nm">--error</div><div class="hx">#B1432F</div></div>
+<div class="sw"><div class="chip" style="background:var(--error-tint)"></div><div class="nm">--error-tint</div><div class="hx">rgba .08</div></div>
+</div></body></html>

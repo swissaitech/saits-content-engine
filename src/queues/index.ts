@@ -1,9 +1,10 @@
 import { Queue } from 'bullmq';
-import IORedis from 'ioredis';
 
-const connection = new IORedis(process.env.REDIS_URL || 'redis://localhost:6379', {
-  maxRetriesPerRequest: null,
-});
+const connection = {
+  host: process.env.REDIS_HOST || 'localhost',
+  port: parseInt(process.env.REDIS_PORT || '6379'),
+  maxRetriesPerRequest: null as null,
+};
 
 export const contentQueue = new Queue('content-generation', { connection });
 export const postingQueue = new Queue('social-posting', { connection });

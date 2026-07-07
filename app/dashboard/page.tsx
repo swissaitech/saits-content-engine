@@ -1,92 +1,107 @@
-import { FileText, Video, Image, TrendingUp } from 'lucide-react';
+import { FileText, Video, ImageIcon, TrendingUp } from "lucide-react";
+import { MetricCard } from "./components/MetricCard";
+import { Card } from "./components/Card";
 
 export default function DashboardPage() {
   return (
     <div>
-      <div className="mb-8">
-        <h1 className="text-2xl font-semibold text-gray-900">Overview</h1>
-        <p className="text-gray-600 mt-1">Content performance at a glance</p>
+      <div className="mb-[var(--space-6)]">
+        <span
+          className="text-[var(--fs-label)] uppercase tracking-[var(--track-label)] text-[var(--ink-faint)] inline-flex items-center gap-[var(--space-2)]"
+          style={{ fontFamily: "var(--font-mono)" }}
+        >
+          <span className="w-[6px] h-[6px] rounded-full bg-[var(--rust)]" />
+          DASHBOARD
+        </span>
+        <h1
+          className="text-[var(--fs-display)] font-bold tracking-[var(--track-tight)] text-[var(--ink)] mt-[6px] leading-[1.05]"
+          style={{ fontFamily: "var(--font-display)" }}
+        >
+          Übersicht
+        </h1>
+        <p className="text-[var(--fs-body)] text-[var(--ink-mid)] mt-[var(--space-2)]">
+          Content-Performance und Pipeline-Status auf einen Blick.
+        </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-        <StatCard
-          title="Total Content"
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-[var(--space-4)] mb-[var(--space-6)]">
+        <MetricCard
+          label="INHALTE"
           value="0"
-          icon={FileText}
-          change="+0 this week"
+          icon={<FileText className="w-full h-full" strokeWidth={1.6} />}
+          sub="+0 diese Woche"
         />
-        <StatCard
-          title="Videos"
+        <MetricCard
+          label="VIDEOS"
           value="0"
-          icon={Video}
-          change="0 pending"
+          icon={<Video className="w-full h-full" strokeWidth={1.6} />}
+          sub="0 ausstehend"
         />
-        <StatCard
-          title="Images"
+        <MetricCard
+          label="BILDER"
           value="0"
-          icon={Image}
-          change="0 approved"
+          icon={<ImageIcon className="w-full h-full" strokeWidth={1.6} />}
+          sub="0 freigegeben"
         />
-        <StatCard
-          title="Trends"
+        <MetricCard
+          label="TRENDS"
           value="0"
-          icon={TrendingUp}
-          change="Active topics"
+          icon={<TrendingUp className="w-full h-full" strokeWidth={1.6} />}
+          sub="Aktive Themen"
         />
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white rounded-xl shadow-sm p-6">
-          <h2 className="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h2>
-          <div className="space-y-3">
-            <button className="w-full text-left px-4 py-3 rounded-lg border border-gray-200 hover:bg-gray-50 transition-colors">
-              <div className="font-medium text-gray-900">Create New Content</div>
-              <div className="text-sm text-gray-500">Generate content from trends or topics</div>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-[var(--space-4)]">
+        <Card>
+          <h2
+            className="text-[var(--fs-h3)] font-semibold text-[var(--ink)] mb-[var(--space-4)]"
+            style={{ fontFamily: "var(--font-body)" }}
+          >
+            Schnellaktionen
+          </h2>
+          <div className="flex flex-col gap-[var(--space-3)]">
+            <button className="w-full text-left px-[var(--space-4)] py-[var(--space-3)] rounded-[var(--radius-sm)] border border-[var(--border-soft)] hover:bg-[var(--hover)] transition-colors duration-100 bg-transparent cursor-pointer">
+              <div className="font-medium text-[var(--ink)] text-[var(--fs-body)]">
+                Neuen Inhalt erstellen
+              </div>
+              <div className="text-[var(--fs-sm)] text-[var(--ink-faint)] mt-[2px]">
+                Content aus Trends oder Themen generieren
+              </div>
             </button>
-            <button className="w-full text-left px-4 py-3 rounded-lg border border-gray-200 hover:bg-gray-50 transition-colors">
-              <div className="font-medium text-gray-900">Add Style DNA</div>
-              <div className="text-sm text-gray-500">Analyze video/post URL for style</div>
+            <button className="w-full text-left px-[var(--space-4)] py-[var(--space-3)] rounded-[var(--radius-sm)] border border-[var(--border-soft)] hover:bg-[var(--hover)] transition-colors duration-100 bg-transparent cursor-pointer">
+              <div className="font-medium text-[var(--ink)] text-[var(--fs-body)]">
+                Stil-DNA hinzufügen
+              </div>
+              <div className="text-[var(--fs-sm)] text-[var(--ink-faint)] mt-[2px]">
+                Video- oder Post-URL analysieren
+              </div>
             </button>
-            <button className="w-full text-left px-4 py-3 rounded-lg border border-gray-200 hover:bg-gray-50 transition-colors">
-              <div className="font-medium text-gray-900">Review Queue</div>
-              <div className="text-sm text-gray-500">0 items pending approval</div>
+            <button className="w-full text-left px-[var(--space-4)] py-[var(--space-3)] rounded-[var(--radius-sm)] border border-[var(--border-soft)] hover:bg-[var(--hover)] transition-colors duration-100 bg-transparent cursor-pointer">
+              <div className="font-medium text-[var(--ink)] text-[var(--fs-body)]">
+                Freigabe-Warteschlange
+              </div>
+              <div className="text-[var(--fs-sm)] text-[var(--ink-faint)] mt-[2px]">
+                0 Einträge zur Prüfung
+              </div>
             </button>
           </div>
-        </div>
+        </Card>
 
-        <div className="bg-white rounded-xl shadow-sm p-6">
-          <h2 className="text-lg font-semibold text-gray-900 mb-4">Recent Activity</h2>
-          <div className="text-center py-12 text-gray-400">
-            <FileText className="w-12 h-12 mx-auto mb-3 opacity-50" />
-            <p className="text-sm">No recent activity</p>
+        <Card>
+          <h2
+            className="text-[var(--fs-h3)] font-semibold text-[var(--ink)] mb-[var(--space-4)]"
+            style={{ fontFamily: "var(--font-body)" }}
+          >
+            Letzte Aktivität
+          </h2>
+          <div className="text-center py-[var(--space-8)]">
+            <FileText className="w-[48px] h-[48px] mx-auto mb-[var(--space-3)] text-[var(--ink-ghost)]" strokeWidth={1.2} />
+            <p className="text-[var(--fs-sm)] text-[var(--ink-faint)]">
+              Keine recente Aktivität
+            </p>
           </div>
-        </div>
+        </Card>
       </div>
-    </div>
-  );
-}
-
-function StatCard({ 
-  title, 
-  value, 
-  icon: Icon, 
-  change 
-}: { 
-  title: string; 
-  value: string; 
-  icon: any; 
-  change: string;
-}) {
-  return (
-    <div className="bg-white rounded-xl shadow-sm p-6">
-      <div className="flex items-center justify-between mb-4">
-        <div className="p-2 bg-gray-100 rounded-lg">
-          <Icon className="w-5 h-5 text-gray-600" />
-        </div>
-      </div>
-      <div className="text-2xl font-semibold text-gray-900">{value}</div>
-      <div className="text-sm text-gray-500 mt-1">{title}</div>
-      <div className="text-xs text-gray-400 mt-2">{change}</div>
     </div>
   );
 }

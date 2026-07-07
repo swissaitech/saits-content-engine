@@ -60,7 +60,13 @@ export const designKits = pgTable('design_kits', {
     hookPattern?: string;
     transitionStyle?: string;
   }>(),
-  previewExamples: jsonb('preview_examples').$type<string[]>(),
+  previewExamples: jsonb('preview_examples').$type<{
+    title: string;
+    hook: string;
+    body: string;
+    cta: string;
+    styleNotes: string;
+  }[]>(),
   status: designKitStatusEnum('status').default('draft').notNull(),
   createdAt: timestamp('created_at').defaultNow().notNull(),
   updatedAt: timestamp('updated_at').defaultNow().notNull(),

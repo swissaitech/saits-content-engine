@@ -1,0 +1,25 @@
+/* ============================================================
+   LastOS · Spacing, radius & layout tokens
+   Radii are generous-but-restrained: 8 / 12 / 16. Layout shell
+   dims are fixed so every product lines up identically.
+   ============================================================ */
+:root {
+  /* radius */
+  --radius-sm: 8px;   /* buttons, inputs, chips, file rows */
+  --radius:    12px;  /* cards, surfaces */
+  --radius-lg: 16px;  /* large panels, modals */
+
+  /* shell layout */
+  --sidebar-w:   240px;
+  --topbar-h:    64px;
+  --bottombar-h: 36px;
+
+  /* spacing scale (px) — content rhythm */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+}
