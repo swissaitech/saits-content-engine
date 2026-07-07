@@ -36,7 +36,15 @@ export const brands = pgTable('brands', {
   targetAudience: text('target_audience'),
   socialAccounts: jsonb('social_accounts').$type<{
     instagram?: string;
-    tiktok?: string;
+    tiktok?: string | {
+      accessToken: string;
+      refreshToken?: string;
+      expiresAt?: number;
+      refreshExpiresAt?: number;
+      openId?: string;
+      scope?: string;
+      username?: string;
+    };
     linkedin?: string;
   }>(),
   createdAt: timestamp('created_at').defaultNow().notNull(),
